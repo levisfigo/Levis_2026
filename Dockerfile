@@ -1,4 +1,16 @@
-# Use the official Node.js slim image as the base
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install --production
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "start"]# Use the official Node.js slim image as the base
 FROM node
 
 # Create and set the working directory
